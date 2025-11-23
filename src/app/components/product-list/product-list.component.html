@@ -1,0 +1,24 @@
+<section class="product-section section" id="products">
+    <div class="container-wide">
+        <h2 class="section-title fade-in">Our Collection</h2>
+
+        <div class="filter-bar scale-in">
+            <button *ngFor="let category of categories" class="filter-btn"
+                [class.active]="selectedCategory === category" (click)="filterByCategory(category)">
+                {{ category }}
+            </button>
+        </div>
+
+        <div class="products-grid fade-in">
+            <app-product-card *ngFor="let product of filteredProducts; let i = index" [product]="product"
+                [style.animation-delay.ms]="i * 100">
+            </app-product-card>
+        </div>
+
+        <div class="load-more-section fade-in">
+            <button class="btn btn-outline">
+                Load More Products
+            </button>
+        </div>
+    </div>
+</section>
